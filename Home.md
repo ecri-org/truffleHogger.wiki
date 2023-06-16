@@ -14,10 +14,18 @@ Given the current directory layout below, where `my-git-repo` is the repo you wi
 
 You can run the following command:
 
-`docker run -it --rm -v "$(pwd):/pwd:ro" ghcr.io/ecri-org/trufflehogger:latest --json --json-streaming file:///pwd/repos/my-git-repo`
+```shell
+docker run -it --rm \
+  -v "$(pwd):/pwd:ro" \
+  ghcr.io/ecri-org/trufflehogger:latest --json --json-streaming file:///pwd/repos/my-git-repo
+```
 
 If you wish to not have json output you can run:
-`docker run -it --rm -v "$(pwd):/pwd:ro" ghcr.io/ecri-org/trufflehogger:latest file:///pwd/repos/my-git-repo`
+```shell
+docker run -it --rm \
+  -v "$(pwd):/pwd:ro" \
+  ghcr.io/ecri-org/trufflehogger:latest file:///pwd/repos/my-git-repo
+```
 
 If you wish to print the git diff for when the secret was added, add the following flag `--print-diff`.
 
