@@ -12,7 +12,7 @@ Given the current directory layout below, where `my-git-repo` is the repo you wi
 │       └── file2
 ```
 
-You an run the following command:
+You can run the following command:
 
 `docker run -it --rm -v "$(pwd):/pwd:ro" ghcr.io/ecri-org/trufflehogger:latest --json --json-streaming file:///pwd/repos/my-git-repo`
 
